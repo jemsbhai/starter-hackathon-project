@@ -2,7 +2,7 @@
 
 import pytest
 
-from trag.ask import verify_citations
+from trag.ask import check_citations, verify_citations
 from trag.ingest import Node, load_corpus
 from trag.retrieve import retrieve
 
@@ -118,3 +118,56 @@ def test_citation_verifier_mixed():
         _fake_ranked())
     assert verified == [1, 2]
     assert unverified == [9]
+
+
+def _support_ranked():
+    article = Node(
+        id="https://www.w3.org/TR/json-ld11/",
+        type="ScholarlyArticle",
+        properties={
+            "name": ["JSON-LD 1.1: A JSON-based Serialization "
+                     "for Linked Data"],
+            "datePublished": ["2020-07-16"],
+            "publisher.name": ["World Wide Web Consortium (W3C)"],
+        })
+    person = Node(
+        id="https://example.org/person",
+        type="Person",
+        properties={
+            "name": ["Ada Example"],
+            "jobTitle": ["Researcher"],
+        })
+    return [(article, 9.0), (person, 4.0)]
+
+
+def test_support_check_accepts_supported_claim():
+    checks = check_citations(
+        "The JSON-LD 1.1 specification was published by the "
+        "World Wide Web Consortium (W3C) [n1].",
+        _support_ranked())
+    assert len(checks) == 1
+    assert checks[0].status == "VERIFIED"
+    assert checks[0].node_id == "https://www.w3.org/TR/json-ld11/"
+
+
+def test_support_check_flags_swapped_citation():
+    # Same claim, citation swapped to the Person node: the label
+    # resolves (stage 1 passes) but the node holds none of the
+    # claim's key values, and the checker must name the right node.
+    checks = check_citations(
+        "The JSON-LD 1.1 specification was published by the "
+        "World Wide Web Consortium (W3C) [n2].",
+        _support_ranked())
+    assert len(checks) == 1
+    assert checks[0].status == "UNSUPPORTED"
+    assert checks[0].likely_label == 1
+    assert checks[0].likely_node_id == "https://www.w3.org/TR/json-ld11/"
+
+
+def test_support_check_invented_label_stays_unverified():
+    checks = check_citations(
+        "The specification appeared in 2020 [n9].",
+        _support_ranked())
+    assert len(checks) == 1
+    assert checks[0].status == "UNVERIFIED"
+    assert checks[0].node_id is None
