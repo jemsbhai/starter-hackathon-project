@@ -46,6 +46,23 @@ def test_node_properties_survive_expansion(corpus):
     assert jsonld_ex.properties["programmingLanguage"] == ["Python"]
 
 
+def test_blank_node_properties_are_inlined(corpus):
+    nodes, _ = corpus
+    by_id = {n.id: n for n in nodes}
+    article = by_id["https://www.w3.org/TR/json-ld11/"]
+    # The publisher is a nested Organization with no @id of its own.
+    # Its name must land on the article node under a dotted path,
+    # attributed to the article, not as a separate citable record.
+    assert "publisher.name" in article.inlined
+    assert article.properties["publisher.name"] == [
+        "World Wide Web Consortium (W3C)"]
+    assert len(nodes) == 7  # the blank node got no record of its own
+    # Same mechanism on the jsonld-ex node: its nested Person author.
+    app = by_id["https://pypi.org/project/jsonld-ex/"]
+    assert "author.name" in app.inlined
+    assert app.properties["author.name"] == ["Muntaser Syed"]
+
+
 def test_retrieval_event_question(corpus):
     nodes, _ = corpus
     ranked = retrieve(
