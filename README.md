@@ -1,6 +1,8 @@
 <h1 align="center">ProvenanceRAG</h1>
 <h3 align="center"><em>Typed-context RAG over JSON-LD, answered by Gemma. Every claim cited, every citation verified.</em></h3>
 
+<p align="center"><img src="assets/thumb.png" alt="ProvenanceRAG: demo and evaluation headline results" width="720"></p>
+
 ---
 
 ## What it does
@@ -48,6 +50,8 @@ self-hosted Ollama.
 
 ## Architecture
 
+![Pipeline diagram: corpus, ingest, retrieve, Gemma answer, verify, with output and fail-closed branches](assets/architecture.png)
+
 ```
 corpus/*.jsonld ──▶ trag.ingest ──▶ Node records (@id, @type, props,
    (jsonld-ex          │             source file, provenance note)
@@ -76,6 +80,8 @@ question ──▶ trag.retrieve ──▶ top-k nodes, scored, type-boosted
 
 Seven small documents with public, verifiable facts. The set is small on
 purpose: every answer can be checked by a human in seconds.
+
+![Output of python -m trag stats: 7 documents ingested, 7 citable nodes listed with their types and files](assets/shot-stats.png)
 
 | File | `@type` | Subject |
 |---|---|---|
@@ -138,6 +144,14 @@ Provenance:
 
 (Full live transcript: [demo/DEMO.md](demo/DEMO.md).)
 
+![A full live answer with its provenance table: two citations, both verified](assets/shot-qa.png)
+
+And the failure mode, from the verifier stress test in
+`experiments/`: a real answer whose first citation was replaced with
+an invented label.
+
+![A corrupted answer flagged UNVERIFIED and marked FAIL-CLOSED by the verifier](assets/shot-failclosed.png)
+
 ## Experiments
 
 The pipeline was run against a 20-question evaluation set (single-node
@@ -159,6 +173,8 @@ with Gemma 4 on Ollama Cloud. Headline numbers from that run:
   catching 0 of 3 swapped-label cases, a claim-level error it is not
   built to see.
 
+![Headline experiment results table: live run, retrieval ablation, verifier stress test](assets/shot-experiments.png)
+
 Methodology, full tables, and raw logs: [experiments/RESULTS.md](experiments/RESULTS.md).
 
 ## Tests
@@ -178,6 +194,7 @@ the citation verifier on valid, invented, and mixed citations.
 
 ```
 ├── README.md            ← this file
+├── assets/              ← thumbnail, screenshots, pipeline diagram
 ├── trag/                ← the ProvenanceRAG package + JSON-LD corpus
 ├── tests/               ← offline pytest suite
 ├── experiments/         ← 20-question evaluation, live run, ablations
