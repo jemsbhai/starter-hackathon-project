@@ -15,7 +15,10 @@ does not get to improvise. The pipeline:
    [jsonld-ex](https://pypi.org/project/jsonld-ex/), producing one record
    per node that carries a stable `@id`. Every node keeps its `@type`,
    its properties, the file it came from, and a provenance note extracted
-   from the document itself.
+   from the document itself. Facts that live in nested blank nodes (a
+   publisher, an author) are inlined into the parent record under dotted
+   paths like `publisher.name`, so they stay citable through the parent
+   instead of being dropped.
 2. **Retrieve.** A deterministic, stdlib-only scorer ranks nodes for the
    question: token overlap, a bonus for matches in a node's `name`, and a
    boost when the question's implied type (*When?* points to `Event`,
@@ -23,10 +26,17 @@ does not get to improvise. The pipeline:
 3. **Answer.** Gemma receives the top nodes as numbered context (`[n1]`,
    `[n2]`, and so on) and must answer **only** from them, citing every
    factual claim.
-4. **Verify.** Citations are parsed out of Gemma's reply and checked
-   against the retrieved set. A citation that does not resolve is printed
-   as **UNVERIFIED** and the result is marked FAIL-CLOSED. A claim the
-   pipeline cannot check never passes silently.
+4. **Verify.** Citations are parsed out of Gemma's reply and checked in
+   two stages. Stage 1: the label must resolve to one of the retrieved
+   nodes, or it is printed as **UNVERIFIED**. Stage 2: the cited node's
+   text must actually support the claim. The citing sentence's key
+   values (numbers, dates, capitalized multiword phrases) must appear
+   in the cited node, with a content-token overlap fallback for
+   sentences that carry no key values. A resolved citation that fails
+   is printed as **UNSUPPORTED**, with the node that does hold the
+   values named as the likely correct citation. Either failure marks
+   the result FAIL-CLOSED. A claim the pipeline cannot check never
+   passes silently.
 
 ## Why provenance
 
@@ -156,26 +166,34 @@ an invented label.
 
 The pipeline was run against a 20-question evaluation set (single-node
 questions, cross-node synthesis, paraphrases, and out-of-corpus traps)
-with Gemma 4 on Ollama Cloud. Headline numbers from that run:
+with Gemma 4 on Ollama Cloud, twice: Run 1 measured the original
+pipeline, exposed two weaknesses, and Run 2 reran everything after
+both were fixed. Headline numbers from Run 2:
 
 - Retrieval put every expected node in the top 4, at rank 1 or 2.
-- 17 citations issued across the answerable questions. 17 verified,
-  0 unverified.
+- All 15 answerable questions were answered. 18 citations issued:
+  17 verified at both stages, 1 unsupported, 0 unverified.
 - All 5 trap questions were declined. The model answered none of them
   from memory.
-- One genuine miss: a question whose answer sits in a nested blank
-  node never reaches the model, because ingest only keeps citable
-  nodes. Retrieval ranked the right node first and the model declined
-  rather than guess.
+- The Run 1 miss is fixed. A question whose answer sits in a nested
+  blank node (the JSON-LD 1.1 publisher) now answers with a verified
+  citation, because ingest inlines blank-node properties into the
+  parent node.
+- The one unsupported citation is a genuine answer, flagged honestly:
+  two claims in one sentence, and the support rule works at sentence
+  level, so a citation that backs its own clause but not the
+  sentence's other key value is flagged for a human to check.
+  RESULTS.md analyzes the case.
 - Offline ablations: the `@type` boost changed nothing in Recall@3 or
-  MRR on this corpus (1.0000 with and without it), and the verifier
-  caught invented and unretrieved citations 14 of 14 times, while
-  catching 0 of 3 swapped-label cases, a claim-level error it is not
-  built to see.
+  MRR on this corpus (1.0000 with and without it). The verifier stress
+  test now catches swapped-label citations, the claim-level error
+  Run 1 could not see: detection went from 0 of 3 to 2 of 3, with
+  invented and unretrieved citations still caught every time
+  (15 of 15 each in Run 2). The missed swap is analyzed in RESULTS.md.
 
 ![Headline experiment results table: live run, retrieval ablation, verifier stress test](assets/shot-experiments.png)
 
-Methodology, full tables, and raw logs: [experiments/RESULTS.md](experiments/RESULTS.md).
+Methodology, full tables for both runs, and raw logs: [experiments/RESULTS.md](experiments/RESULTS.md).
 
 ## Tests
 
@@ -183,12 +201,14 @@ Fully offline. No network, no API key:
 
 ```bash
 python -m pytest tests/ -q
-# 9 passed
+# 14 passed
 ```
 
 The suite covers ingest counts and types, property survival through
-expansion, retrieval ranking for targeted questions, determinism, and
-the citation verifier on valid, invented, and mixed citations.
+expansion, blank-node inlining, retrieval ranking for targeted
+questions, determinism, the label verifier on valid, invented, and
+mixed citations, and the claim-support checker on supported, swapped,
+invented, and possessive-name claims.
 
 ## Repository map
 

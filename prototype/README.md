@@ -16,7 +16,7 @@ pip install -r requirements.txt
 
 ```bash
 python -m trag stats     # ingest the corpus, list the 7 citable nodes
-python -m pytest tests/ -q   # 9 passed, fully offline
+python -m pytest tests/ -q   # 14 passed, fully offline
 ```
 
 `demo/DEMO.md` in this repo is a real captured transcript of the live
@@ -56,6 +56,9 @@ python -m trag demo
 - The answer cites nodes as `[n1]`, `[n2]`, and so on.
 - The **Provenance** section resolves each citation to a node `@id`,
   `@type`, source file, retrieval score, and the document's source note.
+  Each citation also passes a support check: the cited node's text must
+  contain the claim's key values, or the citation is flagged
+  UNSUPPORTED and the result is FAIL-CLOSED.
 - Try to break it: ask about something outside the corpus, e.g.
   `python -m trag ask "What is the capital of France?"`. Gemma is
   instructed to answer that the provided context does not contain that
