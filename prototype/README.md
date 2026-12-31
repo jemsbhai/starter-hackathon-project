@@ -1,119 +1,70 @@
-# ⚙️ Prototype Setup Guide
+# Prototype — Judge Run Guide
 
-> **Goal:** anyone — a judge, a mentor, a teammate — can clone your project and run it in under 5 minutes.
-> Replace the placeholders below with YOUR project's real steps, then delete anything that doesn't apply.
+ProvenanceRAG is a Python CLI. Everything below was verified from a
+clean checkout on Python 3.12.
 
----
-
-## 📋 Prerequisites
-
-Tell people exactly what they need installed before starting:
-
-| Tool | Version | Check with | Install |
-|------|---------|-----------|---------|
-| Node.js | 18+ | `node -v` | https://nodejs.org |
-| Python | 3.10+ | `python --version` | https://python.org |
-| Git | any | `git -v` | https://git-scm.com |
-
-*(Keep only the rows your project actually needs.)*
-
----
-
-## 1️⃣ Clone the repository
+## 1. Clone and install
 
 ```bash
-git clone <repository-link>
-cd <project-folder>
-```
-
-## 2️⃣ Install dependencies
-
-**Node projects:**
-
-```bash
-npm install
-```
-
-**Python projects:**
-
-```bash
+git clone https://github.com/jemsbhai/starter-hackathon-project.git
+cd starter-hackathon-project
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## 3️⃣ Configure environment variables
-
-If your project uses API keys, NEVER commit them. Instead:
-
-1. Create a file named `.env.example` listing the keys WITHOUT values:
-
-```
-OPENAI_API_KEY=
-DATABASE_URL=
-```
-
-2. Tell users to copy it and fill in their own values:
+## 2. See it work without any API key (30 seconds)
 
 ```bash
-cp .env.example .env
+python -m trag stats     # ingest the corpus, list the 7 citable nodes
+python -m pytest tests/ -q   # 9 passed — fully offline
 ```
 
-3. Add `.env` to your `.gitignore`.
+`demo/DEMO.md` in this repo is a real captured transcript of the live
+demo run (Gemma 4 via Ollama Cloud), including the provenance tables —
+read it if you skip step 3.
 
-## 4️⃣ Run the project
+## 3. Ask Gemma a question (needs Gemma access)
 
-**Node:**
+Pick one option:
+
+**Option A — Ollama Cloud**
 
 ```bash
-npm run dev
+export OLLAMA_HOST=https://ollama.com
+export OLLAMA_API_KEY=<your Ollama Cloud key>
+export GEMMA_MODEL=gemma4:31b
 ```
 
-**Python:**
+**Option B — Local Ollama** (https://ollama.com/download)
 
 ```bash
-python main.py
+ollama pull gemma3:4b
+export OLLAMA_HOST=http://localhost:11434
+# GEMMA_MODEL defaults to gemma3:4b; no API key needed
 ```
 
-Then open: http://localhost:3000 *(replace with your port)*
+Then:
 
-## 5️⃣ Try it out
-
-Give a 30-second test path so people see the magic immediately:
-
-1. Open the app
-2. Upload the sample file in `/examples` *(include one!)*
-3. Click "Generate"
-4. See the output
-
----
-
-## 🌐 Can't run it locally? Provide a fallback
-
-Judges may not have time to install things. Always include at least ONE of:
-
-- **Live deployment** — Vercel / Render / Google Cloud link
-- **Screenshots or GIF** — put them in this folder and embed them here
-- **The demo video** — link to it
-
----
-
-## 🆘 Troubleshooting
-
-Add the 2–3 errors your own team hit, e.g.:
-
-- **`command not found: npm`** → Node isn't installed (see Prerequisites)
-- **Port already in use** → stop other apps or change the port in config
-- **Missing API key error** → you skipped step 3 (.env setup)
-
----
-
-## 🧠 Implementation Notes (optional but impressive)
-
-Briefly explain how the pieces fit — judges love a simple architecture story:
-
-```
-[ Frontend (React) ] → [ API (Node/Express) ] → [ OpenAI API ]
-                                ↓
-                        [ Database (Firestore) ]
+```bash
+python -m trag ask "What is jsonld-ex, and who is its author?"
+python -m trag ask "When are submissions due for the 305 CodeFest hackathon?"
+python -m trag demo
 ```
 
-One or two sentences per box is plenty.
+## What to look for in the output
+
+- The answer cites nodes as `[n1]`, `[n2]`, …
+- The **Provenance** section resolves each citation to a node `@id`,
+  `@type`, source file, retrieval score, and the document's source note.
+- Try to break it: ask about something outside the corpus, e.g.
+  `python -m trag ask "What is the capital of France?"` — Gemma is
+  instructed to answer that the provided context does not contain that
+  information rather than answer from memory.
+
+## Troubleshooting
+
+- `ModuleNotFoundError: jsonld_ex` — the venv is not activated or
+  `pip install -r requirements.txt` was skipped.
+- HTTP 401 from Ollama Cloud — `OLLAMA_API_KEY` is unset or invalid.
+- Slow first answer — the first cloud call can take ~30s while the
+  model loads; the client timeout is 300s.

@@ -1,75 +1,24 @@
-# 🎬 Demo Video Guide
+# Demo Video Script — ProvenanceRAG (2 minutes)
 
-> **Goal:** a 2-minute video that makes someone who has never seen your project say "oh, that's cool."
-> Record it BEFORE the deadline hour — rendering and uploading always takes longer than you think.
+Format: terminal screen recording with voiceover. All commands are run
+live from a clean checkout; the fallback, if anything misbehaves on
+recording day, is to narrate over `demo/DEMO.md` (the captured live
+transcript) scrolled in an editor.
 
----
+| Time | On screen | Narration |
+|---|---|---|
+| 0:00–0:15 | Title card / README top | "This is ProvenanceRAG. It answers questions over JSON-LD data with Gemma — and it verifies every citation before it shows you the answer." |
+| 0:15–0:35 | `python -m trag stats` output | "The corpus is seven JSON-LD documents — software, a person, an event, a dataset, a W3C spec. Ingest expands and flattens them with jsonld-ex into citable nodes. Every node has a stable @id, a type, and a provenance note." |
+| 0:35–0:55 | `python -m trag ask "What is jsonld-ex, and who is its author?"` | "Ask a question and retrieval ranks typed nodes — the application first, its author second. Gemma answers only from those nodes and cites every claim." |
+| 0:55–1:15 | Provenance table of the same run | "Here is the point of the project: each citation is resolved to a node @id, its type, the file it came from, and the source the facts were taken from. Nothing is taken on faith." |
+| 1:15–1:40 | `python -m trag ask "When are submissions due for the 305 CodeFest hackathon?"` | "A 'when' question boosts Event nodes, so the hackathon itself ranks first — and the answer gives the exact deadline, December 31 at 11:45 PM Eastern, cited to the event node." |
+| 1:40–1:55 | `python -m trag ask "What is the capital of France?"` | "Ask something outside the corpus and Gemma says the context doesn't contain it — instead of answering from memory. And if a model ever invents a citation, the verifier flags it UNVERIFIED. The pipeline fails closed." |
+| 1:55–2:00 | README / repo URL | "ProvenanceRAG: typed context in, verified citations out. Code, tests, and the full transcript are in the repo. Thanks for watching." |
 
-## 🎯 The Script (copy, fill, read aloud)
+## Recording checklist
 
-Total target: **90–120 seconds.**
-
-| Section | Time | What to say / show |
-|---------|------|--------------------|
-| Hook + intro | 0:00–0:10 | "Hi, we're Team ___ and this is ___ — [one-line pitch]." |
-| Problem | 0:10–0:25 | The pain point, in user terms. One stat or example. |
-| Solution | 0:25–0:45 | What your product does, while showing the home screen. |
-| Live demo | 0:45–1:30 | The happy path: input → action → result. Narrate every click. |
-| Closing | 1:30–1:45 | Impact + what's next + "Thanks for watching!" |
-
-**Script-writing tips**
-
-- Write it word-for-word, then read it out loud twice — cut anything you stumble on.
-- Show the product by 0:30 at the latest. Nobody rewatches a slow intro.
-- Narrate actions: "I upload my notes… and in 5 seconds we get flashcards."
-
----
-
-## 🎙 Recording
-
-**Tools (all free):**
-
-- **Loom** — easiest, records screen + face bubble, instant link
-- **OBS Studio** — most control, no watermark
-- **Zoom** — start a meeting alone, share screen, record
-- **Screen Studio** (macOS) — prettiest result
-
-**Before you hit record:**
-
-- [ ] Close notifications (Do Not Disturb ON)
-- [ ] Hide bookmarks bar + extra tabs
-- [ ] App pre-loaded with good sample data (no empty states, no lorem ipsum)
-- [ ] Quiet room, mic close to mouth
-- [ ] Do one 15-second test recording and listen to it
-
-**While recording:**
-
-- Move the cursor slowly and deliberately
-- If you mess up, pause 3 seconds and redo the sentence — easy to cut later
-- Energy matters: smile while talking, it's audible
-
----
-
-## ✂️ Editing & Export
-
-- Trim dead air at start/end (CapCut, iMovie, Clipchamp — all free)
-- **Resolution:** 1080p · **Format:** MP4 · **Length:** under 2 minutes
-- Check the audio on the final export — most common fail is silent video
-
----
-
-## ⬆️ Uploading
-
-1. Upload to **YouTube** → visibility **Unlisted** (NOT Private — judges can't open private links)
-2. Watch your own link in an incognito window to confirm it plays
-3. Paste the link in your Devpost submission and in the main README
-
----
-
-## ✅ Final check
-
-- [ ] Under 2 minutes
-- [ ] Audio is clear
-- [ ] Product visible by 0:30
-- [ ] Link works in incognito
-- [ ] Linked on Devpost + README
+- [ ] Terminal font large, window ~120 columns
+- [ ] venv activated, `OLLAMA_*` env set, one warm-up `ask` run done off-camera (first cloud call is slow)
+- [ ] Run `python -m trag stats` once off-camera too, so the corpus is familiar
+- [ ] Keep each command's output on screen long enough to read the provenance table
+- [ ] Upload and paste the link into the Devpost submission
