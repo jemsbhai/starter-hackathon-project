@@ -1,4 +1,4 @@
-# Prototype — Judge Run Guide
+# Prototype: Judge Run Guide
 
 ProvenanceRAG is a Python CLI. Everything below was verified from a
 clean checkout on Python 3.12.
@@ -16,18 +16,18 @@ pip install -r requirements.txt
 
 ```bash
 python -m trag stats     # ingest the corpus, list the 7 citable nodes
-python -m pytest tests/ -q   # 9 passed — fully offline
+python -m pytest tests/ -q   # 9 passed, fully offline
 ```
 
 `demo/DEMO.md` in this repo is a real captured transcript of the live
-demo run (Gemma 4 via Ollama Cloud), including the provenance tables —
-read it if you skip step 3.
+demo run (Gemma 4 via Ollama Cloud), provenance tables included. Read it
+if you skip step 3.
 
 ## 3. Ask Gemma a question (needs Gemma access)
 
 Pick one option:
 
-**Option A — Ollama Cloud**
+**Option A: Ollama Cloud**
 
 ```bash
 export OLLAMA_HOST=https://ollama.com
@@ -35,7 +35,7 @@ export OLLAMA_API_KEY=<your Ollama Cloud key>
 export GEMMA_MODEL=gemma4:31b
 ```
 
-**Option B — Local Ollama** (https://ollama.com/download)
+**Option B: Local Ollama** (https://ollama.com/download)
 
 ```bash
 ollama pull gemma3:4b
@@ -53,18 +53,18 @@ python -m trag demo
 
 ## What to look for in the output
 
-- The answer cites nodes as `[n1]`, `[n2]`, …
+- The answer cites nodes as `[n1]`, `[n2]`, and so on.
 - The **Provenance** section resolves each citation to a node `@id`,
   `@type`, source file, retrieval score, and the document's source note.
 - Try to break it: ask about something outside the corpus, e.g.
-  `python -m trag ask "What is the capital of France?"` — Gemma is
+  `python -m trag ask "What is the capital of France?"`. Gemma is
   instructed to answer that the provided context does not contain that
   information rather than answer from memory.
 
 ## Troubleshooting
 
-- `ModuleNotFoundError: jsonld_ex` — the venv is not activated or
+- `ModuleNotFoundError: jsonld_ex`: the venv is not activated, or
   `pip install -r requirements.txt` was skipped.
-- HTTP 401 from Ollama Cloud — `OLLAMA_API_KEY` is unset or invalid.
-- Slow first answer — the first cloud call can take ~30s while the
-  model loads; the client timeout is 300s.
+- HTTP 401 from Ollama Cloud: `OLLAMA_API_KEY` is unset or invalid.
+- Slow first answer: the first cloud call can take ~30s while the
+  model loads. The client timeout is 300s.

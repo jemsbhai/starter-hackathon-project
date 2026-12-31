@@ -1,13 +1,13 @@
 <h1 align="center">ProvenanceRAG</h1>
-<h3 align="center"><em>Typed-context RAG over JSON-LD, answered by Gemma — every claim cited, every citation verified.</em></h3>
+<h3 align="center"><em>Typed-context RAG over JSON-LD, answered by Gemma. Every claim cited, every citation verified.</em></h3>
 
 ---
 
 ## What it does
 
-ProvenanceRAG answers questions over a corpus of **JSON-LD documents** —
-the machine-readable linked-data format used across the web — and refuses
-to let the language model free-style. The pipeline:
+ProvenanceRAG answers questions over a corpus of **JSON-LD documents**,
+the machine-readable linked-data format used across the web. The model
+does not get to improvise. The pipeline:
 
 1. **Ingest.** Each JSON-LD document is expanded and flattened with
    [jsonld-ex](https://pypi.org/project/jsonld-ex/), producing one record
@@ -16,11 +16,11 @@ to let the language model free-style. The pipeline:
    from the document itself.
 2. **Retrieve.** A deterministic, stdlib-only scorer ranks nodes for the
    question: token overlap, a bonus for matches in a node's `name`, and a
-   boost when the question's implied type (*When?* → `Event`, *Who?* →
-   `Person`) matches the node's `@type`.
+   boost when the question's implied type (*When?* points to `Event`,
+   *Who?* points to `Person`) matches the node's `@type`.
 3. **Answer.** Gemma receives the top nodes as numbered context (`[n1]`,
-   `[n2]`, …) and must answer **only** from them, citing every factual
-   claim.
+   `[n2]`, and so on) and must answer **only** from them, citing every
+   factual claim.
 4. **Verify.** Citations are parsed out of Gemma's reply and checked
    against the retrieved set. A citation that does not resolve is printed
    as **UNVERIFIED** and the result is marked FAIL-CLOSED. A claim the
@@ -28,23 +28,23 @@ to let the language model free-style. The pipeline:
 
 ## Why provenance
 
-Most RAG demos treat retrieval as plumbing and trust the model's output.
-But a fluent answer with an invented source is worse than no answer —
-especially when the corpus is structured data, where every fact already
-has an identity (`@id`) and a type (`@type`). ProvenanceRAG uses that
-structure end to end: retrieval is type-aware, context is labeled by
-`@id`, and verification is a hard gate, not a vibe.
+Most RAG demos treat retrieval as plumbing and trust whatever the model
+says at the end. A fluent answer with an invented source is worse than no
+answer at all. That matters most with structured data, where every fact
+already has an identity (`@id`) and a type (`@type`). ProvenanceRAG keeps
+that structure intact from end to end: retrieval is type-aware, context
+is labeled by `@id`, and verification is a hard gate.
 
 ## How Gemma is used
 
-Gemma is the answering engine, not a side call. It does the reading
-comprehension over the typed context: reconciling facts across nodes
-(e.g. a `SoftwareApplication` and its `Person` author), phrasing the
-answer, and attaching citations. The surrounding pipeline is deliberately
-dumb and deterministic so that the only creative component is Gemma —
-and its creativity is fenced in by citation verification. The demo runs
-**Gemma 4 (gemma4:31b)** via Ollama Cloud; locally it defaults to
-`gemma3:4b` on a self-hosted Ollama.
+Gemma does the actual answering. It reads across the typed context,
+reconciles facts that live in different nodes (a `SoftwareApplication`
+and its `Person` author, say), writes the answer, and attaches the
+citations. Everything around it is deterministic on purpose. Gemma is
+the only creative component in the system, and the citation verifier is
+what keeps that creativity honest. The demo runs **Gemma 4
+(gemma4:31b)** via Ollama Cloud. Locally it defaults to `gemma3:4b` on a
+self-hosted Ollama.
 
 ## Architecture
 
@@ -74,8 +74,8 @@ question ──▶ trag.retrieve ──▶ top-k nodes, scored, type-boosted
 
 ## The corpus
 
-Seven small documents with public, verifiable facts — chosen so every
-answer can be checked by a human in seconds:
+Seven small documents with public, verifiable facts. The set is small on
+purpose: every answer can be checked by a human in seconds.
 
 | File | `@type` | Subject |
 |---|---|---|
@@ -87,8 +87,8 @@ answer can be checked by a human in seconds:
 | `wikidata.jsonld` | Dataset | Wikidata |
 | `json-ld-11.jsonld` | ScholarlyArticle | the W3C JSON-LD 1.1 Recommendation |
 
-Each document carries a `source` note naming where its facts came from;
-ingest extracts it with jsonld-ex's `get_provenance` and the provenance
+Each document carries a `source` note naming where its facts came from.
+Ingest extracts it with jsonld-ex's `get_provenance`, and the provenance
 table prints it next to every citation.
 
 ## Setup
@@ -140,16 +140,16 @@ Provenance:
 
 ## Tests
 
-Fully offline — no network, no API key:
+Fully offline. No network, no API key:
 
 ```bash
 python -m pytest tests/ -q
 # 9 passed
 ```
 
-The suite covers ingest counts/types, property survival through
+The suite covers ingest counts and types, property survival through
 expansion, retrieval ranking for targeted questions, determinism, and
-the citation verifier (valid, invented, and mixed citations).
+the citation verifier on valid, invented, and mixed citations.
 
 ## Repository map
 

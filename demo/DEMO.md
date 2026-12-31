@@ -1,4 +1,4 @@
-# Live Demo Transcript — ProvenanceRAG
+# Live Demo Transcript: ProvenanceRAG
 
 Real output of the ProvenanceRAG demo pipeline, captured from a live run
 against **Gemma 4 (gemma4:31b)** on Ollama Cloud on **December 31, 2026**
