@@ -138,6 +138,29 @@ Provenance:
 
 (Full live transcript: [demo/DEMO.md](demo/DEMO.md).)
 
+## Experiments
+
+The pipeline was run against a 20-question evaluation set (single-node
+questions, cross-node synthesis, paraphrases, and out-of-corpus traps)
+with Gemma 4 on Ollama Cloud. Headline numbers from that run:
+
+- Retrieval put every expected node in the top 4, at rank 1 or 2.
+- 17 citations issued across the answerable questions. 17 verified,
+  0 unverified.
+- All 5 trap questions were declined. The model answered none of them
+  from memory.
+- One genuine miss: a question whose answer sits in a nested blank
+  node never reaches the model, because ingest only keeps citable
+  nodes. Retrieval ranked the right node first and the model declined
+  rather than guess.
+- Offline ablations: the `@type` boost changed nothing in Recall@3 or
+  MRR on this corpus (1.0000 with and without it), and the verifier
+  caught invented and unretrieved citations 14 of 14 times, while
+  catching 0 of 3 swapped-label cases, a claim-level error it is not
+  built to see.
+
+Methodology, full tables, and raw logs: [experiments/RESULTS.md](experiments/RESULTS.md).
+
 ## Tests
 
 Fully offline. No network, no API key:
@@ -157,6 +180,7 @@ the citation verifier on valid, invented, and mixed citations.
 ├── README.md            ← this file
 ├── trag/                ← the ProvenanceRAG package + JSON-LD corpus
 ├── tests/               ← offline pytest suite
+├── experiments/         ← 20-question evaluation, live run, ablations
 ├── demo/DEMO.md         ← captured live demo transcript
 ├── devpost/             ← Devpost write-up
 ├── prototype/           ← judge setup/run guide

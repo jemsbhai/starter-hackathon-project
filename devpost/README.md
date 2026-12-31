@@ -88,8 +88,13 @@ by eye in seconds.
   caught and flagged, and the test suite demonstrates it.
 - The whole pipeline runs from a cold clone with two commands, and the
   test suite passes with no network and no API key.
-- Retrieval with zero embeddings ranks the correct node first on every
-  demo question. The `@type` boost does real work.
+- A measured evaluation, not just a demo. I ran the pipeline on a
+  20-question set (single-node, cross-node synthesis, paraphrases, and
+  out-of-corpus traps) against Gemma 4 on Ollama Cloud. Retrieval
+  placed every expected node at rank 1 or 2. The model issued 17
+  citations and all 17 verified. It declined all 5 trap questions
+  instead of answering from memory. Full methodology and tables are in
+  `experiments/RESULTS.md` in the repo.
 
 ## What I learned
 

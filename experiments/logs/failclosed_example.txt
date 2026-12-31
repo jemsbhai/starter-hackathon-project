@@ -1,0 +1,10 @@
+Real model answer with its first citation replaced by the invented label [n99], rendered by trag.ask.render_result.
+Question id: a1 (group: single)
+
+Q: What programming language is jsonld-ex written in?
+
+A: jsonld-ex is written in Python [n99].
+
+Provenance:
+  [n99] UNVERIFIED -- no retrieved node has this label; the claim it supports must not be trusted.
+  RESULT: FAIL-CLOSED -- unverified citation(s) present.
