@@ -5,6 +5,18 @@
 
 ---
 
+**Path: technical.** ProvenanceRAG is a working system with a clear
+repository, setup steps, and a feature demo.
+
+## Submission links
+
+- Devpost: https://devpost.com/software/provenancerag
+- Kaggle writeup: https://www.kaggle.com/competitions/build-with-gemma-305-code-fest-dec-2026/writeups/provenancerag
+- Demo video (short): https://youtu.be/S-CGNCQJ17g
+- Backup video (5 min): VIDEO5_URL
+- Full walkthrough (10 min): VIDEO10_URL
+- Slides: SLIDES_URL
+
 ## What it does
 
 ProvenanceRAG answers questions over a corpus of **JSON-LD documents**,
