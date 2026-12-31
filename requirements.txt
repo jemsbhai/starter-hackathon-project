@@ -1,0 +1,5 @@
+# Runtime: stdlib + jsonld-ex only
+jsonld-ex==0.7.5
+
+# Development / tests
+pytest>=8.0
