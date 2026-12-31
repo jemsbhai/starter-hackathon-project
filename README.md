@@ -13,9 +13,9 @@ repository, setup steps, and a feature demo.
 - Devpost: https://devpost.com/software/provenancerag
 - Kaggle writeup: https://www.kaggle.com/competitions/build-with-gemma-305-code-fest-dec-2026/writeups/provenancerag
 - Demo video (short): https://youtu.be/S-CGNCQJ17g
-- Backup video (5 min): VIDEO5_URL
-- Full walkthrough (10 min): VIDEO10_URL
-- Slides: SLIDES_URL
+- Backup video (5 min): https://youtu.be/fyqcH6_Qqog
+- Full walkthrough (10 min): https://youtu.be/-5Rxj4wPs70
+- Slides: https://drive.google.com/file/d/1jsnQ4x5RaF2sb_84o3l3LlkfcNEzGY7Z/view?usp=sharing
 
 ## What it does
 
