@@ -18,9 +18,11 @@
    (application plus its author; event plus its sponsor). Everything
    else is deterministic, so Gemma's output is the only thing to check,
    and it is checked.
-7. **Proof it works.** 9 offline tests (ingest, retrieval ranking,
-   verifier on valid, invented, and mixed citations). Live transcript
-   in `demo/DEMO.md`. Runs from a cold clone in two commands.
-8. **What's next.** Claim-level verification (does the node actually
-   support the value?), Wikidata-scale ingest, jsonld-ex vector search
-   as a second retrieval arm. Repo link and thanks.
+7. **Proof it works.** 18 offline tests (ingest, retrieval ranking,
+   both verifier stages, per-clause attribution). A 20-question live
+   evaluation: all 18 citations verified, traps declined 5 of 5.
+   Live transcript in `demo/DEMO.md`. Runs from a cold clone in two
+   commands.
+8. **What's next.** Semantic support scoring beyond lexical match,
+   Wikidata-scale ingest, jsonld-ex vector search as a second
+   retrieval arm. Repo link and thanks.

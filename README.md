@@ -28,15 +28,18 @@ does not get to improvise. The pipeline:
    factual claim.
 4. **Verify.** Citations are parsed out of Gemma's reply and checked in
    two stages. Stage 1: the label must resolve to one of the retrieved
-   nodes, or it is printed as **UNVERIFIED**. Stage 2: the cited node's
-   text must actually support the claim. The citing sentence's key
-   values (numbers, dates, capitalized multiword phrases) must appear
-   in the cited node, with a content-token overlap fallback for
-   sentences that carry no key values. A resolved citation that fails
-   is printed as **UNSUPPORTED**, with the node that does hold the
-   values named as the likely correct citation. Either failure marks
-   the result FAIL-CLOSED. A claim the pipeline cannot check never
-   passes silently.
+   nodes, or it is printed as **UNVERIFIED**. Stage 2: the cited node
+   must actually support the claim, judged per clause, not per
+   sentence. The citing sentence is split into clauses, each citation
+   is attributed to its own clause, and support is scored across all
+   shown nodes: the clause's key values (numbers, dates, capitalized
+   multiword phrases) count more the fewer shown nodes contain them,
+   and the clause's content-token overlap with the node is added. A
+   citation passes only when its node attains the best score (ties
+   allowed). A resolved citation that fails is printed as
+   **UNSUPPORTED**, with the best-scoring node named as the likely
+   correct citation. Either failure marks the result FAIL-CLOSED. A
+   claim the pipeline cannot check never passes silently.
 
 ## Why provenance
 
@@ -164,36 +167,29 @@ an invented label.
 
 ## Experiments
 
-The pipeline was run against a 20-question evaluation set (single-node
-questions, cross-node synthesis, paraphrases, and out-of-corpus traps)
-with Gemma 4 on Ollama Cloud, twice: Run 1 measured the original
-pipeline, exposed two weaknesses, and Run 2 reran everything after
-both were fixed. Headline numbers from Run 2:
+The final pipeline was run against a 20-question evaluation set
+(single-node questions, cross-node synthesis, paraphrases, and
+out-of-corpus traps) with Gemma 4 on Ollama Cloud. Headline numbers:
 
-- Retrieval put every expected node in the top 4, at rank 1 or 2.
-- All 15 answerable questions were answered. 18 citations issued:
-  17 verified at both stages, 1 unsupported, 0 unverified.
-- All 5 trap questions were declined. The model answered none of them
-  from memory.
-- The Run 1 miss is fixed. A question whose answer sits in a nested
-  blank node (the JSON-LD 1.1 publisher) now answers with a verified
-  citation, because ingest inlines blank-node properties into the
-  parent node.
-- The one unsupported citation is a genuine answer, flagged honestly:
-  two claims in one sentence, and the support rule works at sentence
-  level, so a citation that backs its own clause but not the
-  sentence's other key value is flagged for a human to check.
-  RESULTS.md analyzes the case.
-- Offline ablations: the `@type` boost changed nothing in Recall@3 or
-  MRR on this corpus (1.0000 with and without it). The verifier stress
-  test now catches swapped-label citations, the claim-level error
-  Run 1 could not see: detection went from 0 of 3 to 2 of 3, with
-  invented and unretrieved citations still caught every time
-  (15 of 15 each in Run 2). The missed swap is analyzed in RESULTS.md.
+- Retrieval put every expected node in the top 4, at rank 1 or 2
+  (rank 1 for 15 of the 19 expected-node instances).
+- All 15 answerable questions were answered. 18 citations issued,
+  and every one verified at both stages: 0 unsupported, 0
+  unverified.
+- All 5 trap questions were declined. The model answered none of
+  them from memory.
+- Offline ablations: the `@type` boost changed nothing in Recall@3
+  or MRR on this corpus (1.0000 with and without it). The verifier
+  stress test caught invented labels and citations to unretrieved
+  nodes every time (15 of 15 each), and swapped-label citations in
+  2 of 3 cases. The missed swap is a sentence where both nodes are
+  cited on the same clause and both genuinely support it, so
+  trading the labels is not an error; RESULTS.md analyzes the case.
 
 ![Headline experiment results table: live run, retrieval ablation, verifier stress test](assets/shot-experiments.png)
 
-Methodology, full tables for both runs, and raw logs: [experiments/RESULTS.md](experiments/RESULTS.md).
+Methodology, the full tables, the limitations, and the earlier
+runs that shaped the design: [experiments/RESULTS.md](experiments/RESULTS.md).
 
 ## Tests
 
@@ -201,14 +197,16 @@ Fully offline. No network, no API key:
 
 ```bash
 python -m pytest tests/ -q
-# 14 passed
+# 18 passed
 ```
 
 The suite covers ingest counts and types, property survival through
 expansion, blank-node inlining, retrieval ranking for targeted
 questions, determinism, the label verifier on valid, invented, and
 mixed citations, and the claim-support checker on supported, swapped,
-invented, and possessive-name claims.
+invented, and possessive-name claims, including per-clause
+attribution on a two-claim sentence and discriminative scoring on a
+clause whose only key value sits in two nodes at once.
 
 ## Repository map
 
