@@ -1,0 +1,1278 @@
+{
+  "model": "gemma4:31b",
+  "host": "https://ollama.com",
+  "k": 4,
+  "records": [
+    {
+      "id": "a1",
+      "group": "single",
+      "question": "What programming language is jsonld-ex written in?",
+      "expected_nodes": [
+        "https://pypi.org/project/jsonld-ex/"
+      ],
+      "timestamp": "2026-12-31T22:27:33.944391+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://pypi.org/project/jsonld-ex/",
+          "score": 7.5
+        },
+        {
+          "rank": 2,
+          "id": "https://muntasersyed.com/",
+          "score": 2.0
+        },
+        {
+          "rank": 3,
+          "id": "https://ollama.com/",
+          "score": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "https://305codefestdec2026.devpost.com/",
+          "score": 0.0
+        }
+      ],
+      "expected_ranks": {
+        "https://pypi.org/project/jsonld-ex/": 1
+      },
+      "expected_hit_all": true,
+      "answer": "jsonld-ex is written in Python [n1].",
+      "citations_issued": [
+        1
+      ],
+      "citations_verified": [
+        1
+      ],
+      "citations_unverified": [],
+      "support_checks": [
+        {
+          "label": 1,
+          "status": "VERIFIED",
+          "sentence": "jsonld-ex is written in Python [n1].",
+          "node_id": "https://pypi.org/project/jsonld-ex/",
+          "likely_label": null,
+          "likely_node_id": null,
+          "key_values": []
+        }
+      ],
+      "citations_supported": [
+        1
+      ],
+      "citations_unsupported": [],
+      "verified_node_ids": [
+        "https://pypi.org/project/jsonld-ex/"
+      ],
+      "declined": false,
+      "rendered": "Q: What programming language is jsonld-ex written in?\n\nA: jsonld-ex is written in Python [n1].\n\nProvenance:\n  [n1] https://pypi.org/project/jsonld-ex/ | @type: SoftwareApplication | source file: jsonld-ex.jsonld | retrieval score: 7.50\n       source: PyPI project page for jsonld-ex, version 0.7.5 (pypi.org/project/jsonld-ex)\n  RESULT: all 1 citation(s) verified against the corpus (labels resolve, claims supported).",
+      "status": "ok"
+    },
+    {
+      "id": "a2",
+      "group": "single",
+      "question": "What version of jsonld-ex is current on PyPI?",
+      "expected_nodes": [
+        "https://pypi.org/project/jsonld-ex/"
+      ],
+      "timestamp": "2026-12-31T22:27:34.848788+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://pypi.org/project/jsonld-ex/",
+          "score": 10.0
+        },
+        {
+          "rank": 2,
+          "id": "https://muntasersyed.com/",
+          "score": 2.0
+        },
+        {
+          "rank": 3,
+          "id": "https://305codefestdec2026.devpost.com/",
+          "score": 0.0
+        },
+        {
+          "rank": 4,
+          "id": "https://ai.google.dev/gemma",
+          "score": 0.0
+        }
+      ],
+      "expected_ranks": {
+        "https://pypi.org/project/jsonld-ex/": 1
+      },
+      "expected_hit_all": true,
+      "answer": "The current version of jsonld-ex on PyPI is 0.7.5 [n1].",
+      "citations_issued": [
+        1
+      ],
+      "citations_verified": [
+        1
+      ],
+      "citations_unverified": [],
+      "support_checks": [
+        {
+          "label": 1,
+          "status": "VERIFIED",
+          "sentence": "The current version of jsonld-ex on PyPI is 0.7.5 [n1].",
+          "node_id": "https://pypi.org/project/jsonld-ex/",
+          "likely_label": null,
+          "likely_node_id": null,
+          "key_values": [
+            "0.7.5"
+          ]
+        }
+      ],
+      "citations_supported": [
+        1
+      ],
+      "citations_unsupported": [],
+      "verified_node_ids": [
+        "https://pypi.org/project/jsonld-ex/"
+      ],
+      "declined": false,
+      "rendered": "Q: What version of jsonld-ex is current on PyPI?\n\nA: The current version of jsonld-ex on PyPI is 0.7.5 [n1].\n\nProvenance:\n  [n1] https://pypi.org/project/jsonld-ex/ | @type: SoftwareApplication | source file: jsonld-ex.jsonld | retrieval score: 10.00\n       source: PyPI project page for jsonld-ex, version 0.7.5 (pypi.org/project/jsonld-ex)\n  RESULT: all 1 citation(s) verified against the corpus (labels resolve, claims supported).",
+      "status": "ok"
+    },
+    {
+      "id": "a3",
+      "group": "single",
+      "question": "When are submissions due for the 305 CodeFest hackathon?",
+      "expected_nodes": [
+        "https://305codefestdec2026.devpost.com/"
+      ],
+      "timestamp": "2026-12-31T22:27:35.912170+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://305codefestdec2026.devpost.com/",
+          "score": 13.0
+        },
+        {
+          "rank": 2,
+          "id": "https://ai.google.dev/gemma",
+          "score": 0.0
+        },
+        {
+          "rank": 3,
+          "id": "https://muntasersyed.com/",
+          "score": 0.0
+        },
+        {
+          "rank": 4,
+          "id": "https://ollama.com/",
+          "score": 0.0
+        }
+      ],
+      "expected_ranks": {
+        "https://305codefestdec2026.devpost.com/": 1
+      },
+      "expected_hit_all": true,
+      "answer": "Submissions for the 305 CodeFest: Build with Gemma (December 2026) are due Thursday, December 31, 2026 at 11:45 PM ET [n1].",
+      "citations_issued": [
+        1
+      ],
+      "citations_verified": [
+        1
+      ],
+      "citations_unverified": [],
+      "support_checks": [
+        {
+          "label": 1,
+          "status": "VERIFIED",
+          "sentence": "Submissions for the 305 CodeFest: Build with Gemma (December 2026) are due Thursday, December 31, 2026 at 11:45 PM ET [n1].",
+          "node_id": "https://305codefestdec2026.devpost.com/",
+          "likely_label": null,
+          "likely_node_id": null,
+          "key_values": [
+            "305",
+            "2026",
+            "31",
+            "11",
+            "45",
+            "PM ET"
+          ]
+        }
+      ],
+      "citations_supported": [
+        1
+      ],
+      "citations_unsupported": [],
+      "verified_node_ids": [
+        "https://305codefestdec2026.devpost.com/"
+      ],
+      "declined": false,
+      "rendered": "Q: When are submissions due for the 305 CodeFest hackathon?\n\nA: Submissions for the 305 CodeFest: Build with Gemma (December 2026) are due Thursday, December 31, 2026 at 11:45 PM ET [n1].\n\nProvenance:\n  [n1] https://305codefestdec2026.devpost.com/ | @type: Event | source file: codefest-305.jsonld | retrieval score: 13.00\n       source: Official competition rules, Kaggle: Build with Gemma: 305 CodeFest Dec 2026 (kaggle.com/competitions/build-with-gemma-305-code-fest-dec-2026)\n  RESULT: all 1 citation(s) verified against the corpus (labels resolve, claims supported).",
+      "status": "ok"
+    },
+    {
+      "id": "a4",
+      "group": "single",
+      "question": "What license is Wikidata published under?",
+      "expected_nodes": [
+        "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+      ],
+      "timestamp": "2026-12-31T22:27:37.021745+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+          "score": 6.25
+        },
+        {
+          "rank": 2,
+          "id": "https://www.w3.org/TR/json-ld11/",
+          "score": 3.0
+        },
+        {
+          "rank": 3,
+          "id": "https://ollama.com/",
+          "score": 1.25
+        },
+        {
+          "rank": 4,
+          "id": "https://305codefestdec2026.devpost.com/",
+          "score": 0.0
+        }
+      ],
+      "expected_ranks": {
+        "https://www.wikidata.org/wiki/Wikidata:Main_Page": 1
+      },
+      "expected_hit_all": true,
+      "answer": "Wikidata is published under the license https://creativecommons.org/publicdomain/zero/1.0/ [n1].",
+      "citations_issued": [
+        1
+      ],
+      "citations_verified": [
+        1
+      ],
+      "citations_unverified": [],
+      "support_checks": [
+        {
+          "label": 1,
+          "status": "VERIFIED",
+          "sentence": "Wikidata is published under the license https://creativecommons.org/publicdomain/zero/1.0/ [n1].",
+          "node_id": "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+          "likely_label": null,
+          "likely_node_id": null,
+          "key_values": [
+            "1.0"
+          ]
+        }
+      ],
+      "citations_supported": [
+        1
+      ],
+      "citations_unsupported": [],
+      "verified_node_ids": [
+        "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+      ],
+      "declined": false,
+      "rendered": "Q: What license is Wikidata published under?\n\nA: Wikidata is published under the license https://creativecommons.org/publicdomain/zero/1.0/ [n1].\n\nProvenance:\n  [n1] https://www.wikidata.org/wiki/Wikidata:Main_Page | @type: Dataset | source file: wikidata.jsonld | retrieval score: 6.25\n       source: Wikidata main page (wikidata.org)\n  RESULT: all 1 citation(s) verified against the corpus (labels resolve, claims supported).",
+      "status": "ok"
+    },
+    {
+      "id": "a5",
+      "group": "single",
+      "question": "Who published the JSON-LD 1.1 specification?",
+      "expected_nodes": [
+        "https://www.w3.org/TR/json-ld11/"
+      ],
+      "timestamp": "2026-12-31T22:27:38.026593+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://www.w3.org/TR/json-ld11/",
+          "score": 12.75
+        },
+        {
+          "rank": 2,
+          "id": "https://muntasersyed.com/",
+          "score": 5.0
+        },
+        {
+          "rank": 3,
+          "id": "https://pypi.org/project/jsonld-ex/",
+          "score": 2.0
+        },
+        {
+          "rank": 4,
+          "id": "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+          "score": 1.0
+        }
+      ],
+      "expected_ranks": {
+        "https://www.w3.org/TR/json-ld11/": 1
+      },
+      "expected_hit_all": true,
+      "answer": "The World Wide Web Consortium (W3C) published the JSON-LD 1.1 specification [n1].",
+      "citations_issued": [
+        1
+      ],
+      "citations_verified": [
+        1
+      ],
+      "citations_unverified": [],
+      "support_checks": [
+        {
+          "label": 1,
+          "status": "VERIFIED",
+          "sentence": "The World Wide Web Consortium (W3C) published the JSON-LD 1.1 specification [n1].",
+          "node_id": "https://www.w3.org/TR/json-ld11/",
+          "likely_label": null,
+          "likely_node_id": null,
+          "key_values": [
+            "The World Wide Web Consortium",
+            "World Wide Web Consortium",
+            "1.1"
+          ]
+        }
+      ],
+      "citations_supported": [
+        1
+      ],
+      "citations_unsupported": [],
+      "verified_node_ids": [
+        "https://www.w3.org/TR/json-ld11/"
+      ],
+      "declined": false,
+      "rendered": "Q: Who published the JSON-LD 1.1 specification?\n\nA: The World Wide Web Consortium (W3C) published the JSON-LD 1.1 specification [n1].\n\nProvenance:\n  [n1] https://www.w3.org/TR/json-ld11/ | @type: ScholarlyArticle | source file: json-ld-11.jsonld | retrieval score: 12.75\n       source: W3C Recommendation, JSON-LD 1.1 (w3.org/TR/json-ld11)\n  RESULT: all 1 citation(s) verified against the corpus (labels resolve, claims supported).",
+      "status": "ok"
+    },
+    {
+      "id": "a6",
+      "group": "single",
+      "question": "What operating systems does Ollama run on?",
+      "expected_nodes": [
+        "https://ollama.com/"
+      ],
+      "timestamp": "2026-12-31T22:27:38.985893+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://ollama.com/",
+          "score": 8.0
+        },
+        {
+          "rank": 2,
+          "id": "https://ai.google.dev/gemma",
+          "score": 4.0
+        },
+        {
+          "rank": 3,
+          "id": "https://pypi.org/project/jsonld-ex/",
+          "score": 3.0
+        },
+        {
+          "rank": 4,
+          "id": "https://muntasersyed.com/",
+          "score": 1.5
+        }
+      ],
+      "expected_ranks": {
+        "https://ollama.com/": 1
+      },
+      "expected_hit_all": true,
+      "answer": "Ollama runs on macOS, Linux, and Windows [n1].",
+      "citations_issued": [
+        1
+      ],
+      "citations_verified": [
+        1
+      ],
+      "citations_unverified": [],
+      "support_checks": [
+        {
+          "label": 1,
+          "status": "VERIFIED",
+          "sentence": "Ollama runs on macOS, Linux, and Windows [n1].",
+          "node_id": "https://ollama.com/",
+          "likely_label": null,
+          "likely_node_id": null,
+          "key_values": []
+        }
+      ],
+      "citations_supported": [
+        1
+      ],
+      "citations_unsupported": [],
+      "verified_node_ids": [
+        "https://ollama.com/"
+      ],
+      "declined": false,
+      "rendered": "Q: What operating systems does Ollama run on?\n\nA: Ollama runs on macOS, Linux, and Windows [n1].\n\nProvenance:\n  [n1] https://ollama.com/ | @type: SoftwareApplication | source file: ollama.jsonld | retrieval score: 8.00\n       source: ollama.com and the Ollama GitHub repository (MIT License)\n  RESULT: all 1 citation(s) verified against the corpus (labels resolve, claims supported).",
+      "status": "ok"
+    },
+    {
+      "id": "a7",
+      "group": "single",
+      "question": "What is Muntaser Syed's job title?",
+      "expected_nodes": [
+        "https://muntasersyed.com/"
+      ],
+      "timestamp": "2026-12-31T22:27:39.922686+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://muntasersyed.com/",
+          "score": 6.0
+        },
+        {
+          "rank": 2,
+          "id": "https://pypi.org/project/jsonld-ex/",
+          "score": 2.0
+        },
+        {
+          "rank": 3,
+          "id": "https://305codefestdec2026.devpost.com/",
+          "score": 0.0
+        },
+        {
+          "rank": 4,
+          "id": "https://ai.google.dev/gemma",
+          "score": 0.0
+        }
+      ],
+      "expected_ranks": {
+        "https://muntasersyed.com/": 1
+      },
+      "expected_hit_all": true,
+      "answer": "Muntaser Syed's job title is AI systems researcher [n1].",
+      "citations_issued": [
+        1
+      ],
+      "citations_verified": [
+        1
+      ],
+      "citations_unverified": [],
+      "support_checks": [
+        {
+          "label": 1,
+          "status": "VERIFIED",
+          "sentence": "Muntaser Syed's job title is AI systems researcher [n1].",
+          "node_id": "https://muntasersyed.com/",
+          "likely_label": null,
+          "likely_node_id": null,
+          "key_values": [
+            "Muntaser Syed's"
+          ]
+        }
+      ],
+      "citations_supported": [
+        1
+      ],
+      "citations_unsupported": [],
+      "verified_node_ids": [
+        "https://muntasersyed.com/"
+      ],
+      "declined": false,
+      "rendered": "Q: What is Muntaser Syed's job title?\n\nA: Muntaser Syed's job title is AI systems researcher [n1].\n\nProvenance:\n  [n1] https://muntasersyed.com/ | @type: Person | source file: muntaser-syed.jsonld | retrieval score: 6.00\n       source: muntasersyed.com, the author's public website\n  RESULT: all 1 citation(s) verified against the corpus (labels resolve, claims supported).",
+      "status": "ok"
+    },
+    {
+      "id": "b1",
+      "group": "synthesis",
+      "question": "What is jsonld-ex, and who is its author?",
+      "expected_nodes": [
+        "https://pypi.org/project/jsonld-ex/",
+        "https://muntasersyed.com/"
+      ],
+      "timestamp": "2026-12-31T22:27:40.681705+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://pypi.org/project/jsonld-ex/",
+          "score": 9.0
+        },
+        {
+          "rank": 2,
+          "id": "https://muntasersyed.com/",
+          "score": 6.25
+        },
+        {
+          "rank": 3,
+          "id": "https://305codefestdec2026.devpost.com/",
+          "score": 0.0
+        },
+        {
+          "rank": 4,
+          "id": "https://ai.google.dev/gemma",
+          "score": 0.0
+        }
+      ],
+      "expected_ranks": {
+        "https://pypi.org/project/jsonld-ex/": 1,
+        "https://muntasersyed.com/": 2
+      },
+      "expected_hit_all": true,
+      "answer": "jsonld-ex is a Python [n1] developer application [n1] that provides JSON-LD 1.2 extensions for AI/ML, including security hardening for linked data, provenance, FHIR R4 interoperability across 31 resource types, and confidence algebra (Subjective Logic) [n1]. Its author is Muntaser Syed [n1], [n2].",
+      "citations_issued": [
+        1,
+        2
+      ],
+      "citations_verified": [
+        1,
+        2
+      ],
+      "citations_unverified": [],
+      "support_checks": [
+        {
+          "label": 1,
+          "status": "VERIFIED",
+          "sentence": "jsonld-ex is a Python [n1] developer application [n1] that provides JSON-LD 1.2 extensions for AI/ML, including security hardening for linked data, provenance, FHIR R4 interoperability across 31 resource types, and confidence algebra (Subjective Logic) [n1].",
+          "node_id": "https://pypi.org/project/jsonld-ex/",
+          "likely_label": null,
+          "likely_node_id": null,
+          "key_values": [
+            "1.2",
+            "FHIR R4",
+            "31",
+            "Subjective Logic"
+          ]
+        },
+        {
+          "label": 1,
+          "status": "VERIFIED",
+          "sentence": "Its author is Muntaser Syed [n1], [n2].",
+          "node_id": "https://pypi.org/project/jsonld-ex/",
+          "likely_label": null,
+          "likely_node_id": null,
+          "key_values": [
+            "Muntaser Syed"
+          ]
+        },
+        {
+          "label": 2,
+          "status": "VERIFIED",
+          "sentence": "Its author is Muntaser Syed [n1], [n2].",
+          "node_id": "https://muntasersyed.com/",
+          "likely_label": null,
+          "likely_node_id": null,
+          "key_values": [
+            "Muntaser Syed"
+          ]
+        }
+      ],
+      "citations_supported": [
+        1,
+        2
+      ],
+      "citations_unsupported": [],
+      "verified_node_ids": [
+        "https://pypi.org/project/jsonld-ex/",
+        "https://muntasersyed.com/"
+      ],
+      "declined": false,
+      "rendered": "Q: What is jsonld-ex, and who is its author?\n\nA: jsonld-ex is a Python [n1] developer application [n1] that provides JSON-LD 1.2 extensions for AI/ML, including security hardening for linked data, provenance, FHIR R4 interoperability across 31 resource types, and confidence algebra (Subjective Logic) [n1]. Its author is Muntaser Syed [n1], [n2].\n\nProvenance:\n  [n1] https://pypi.org/project/jsonld-ex/ | @type: SoftwareApplication | source file: jsonld-ex.jsonld | retrieval score: 9.00\n       source: PyPI project page for jsonld-ex, version 0.7.5 (pypi.org/project/jsonld-ex)\n  [n2] https://muntasersyed.com/ | @type: Person | source file: muntaser-syed.jsonld | retrieval score: 6.25\n       source: muntasersyed.com, the author's public website\n  RESULT: all 2 citation(s) verified against the corpus (labels resolve, claims supported).",
+      "status": "ok"
+    },
+    {
+      "id": "b2",
+      "group": "synthesis",
+      "question": "How can I run Gemma models on my own computer?",
+      "expected_nodes": [
+        "https://ai.google.dev/gemma",
+        "https://ollama.com/"
+      ],
+      "timestamp": "2026-12-31T22:27:41.622576+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://ai.google.dev/gemma",
+          "score": 9.75
+        },
+        {
+          "rank": 2,
+          "id": "https://ollama.com/",
+          "score": 8.25
+        },
+        {
+          "rank": 3,
+          "id": "https://305codefestdec2026.devpost.com/",
+          "score": 4.0
+        },
+        {
+          "rank": 4,
+          "id": "https://pypi.org/project/jsonld-ex/",
+          "score": 3.0
+        }
+      ],
+      "expected_ranks": {
+        "https://ai.google.dev/gemma": 1,
+        "https://ollama.com/": 2
+      },
+      "expected_hit_all": true,
+      "answer": "You can run open models such as Gemma on your own computer using Ollama, which allows you to download, run, and serve them from the command line or through a local API [n2].",
+      "citations_issued": [
+        2
+      ],
+      "citations_verified": [
+        2
+      ],
+      "citations_unverified": [],
+      "support_checks": [
+        {
+          "label": 2,
+          "status": "VERIFIED",
+          "sentence": "You can run open models such as Gemma on your own computer using Ollama, which allows you to download, run, and serve them from the command line or through a local API [n2].",
+          "node_id": "https://ollama.com/",
+          "likely_label": null,
+          "likely_node_id": null,
+          "key_values": []
+        }
+      ],
+      "citations_supported": [
+        2
+      ],
+      "citations_unsupported": [],
+      "verified_node_ids": [
+        "https://ollama.com/"
+      ],
+      "declined": false,
+      "rendered": "Q: How can I run Gemma models on my own computer?\n\nA: You can run open models such as Gemma on your own computer using Ollama, which allows you to download, run, and serve them from the command line or through a local API [n2].\n\nProvenance:\n  [n2] https://ollama.com/ | @type: SoftwareApplication | source file: ollama.jsonld | retrieval score: 8.25\n       source: ollama.com and the Ollama GitHub repository (MIT License)\n  RESULT: all 1 citation(s) verified against the corpus (labels resolve, claims supported).",
+      "status": "ok"
+    },
+    {
+      "id": "b3",
+      "group": "synthesis",
+      "question": "Which tool lets me run the model family created by Google DeepMind on my own computer?",
+      "expected_nodes": [
+        "https://ollama.com/",
+        "https://ai.google.dev/gemma"
+      ],
+      "timestamp": "2026-12-31T22:27:42.513522+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://ai.google.dev/gemma",
+          "score": 9.25
+        },
+        {
+          "rank": 2,
+          "id": "https://ollama.com/",
+          "score": 7.0
+        },
+        {
+          "rank": 3,
+          "id": "https://muntasersyed.com/",
+          "score": 4.0
+        },
+        {
+          "rank": 4,
+          "id": "https://pypi.org/project/jsonld-ex/",
+          "score": 3.0
+        }
+      ],
+      "expected_ranks": {
+        "https://ollama.com/": 2,
+        "https://ai.google.dev/gemma": 1
+      },
+      "expected_hit_all": true,
+      "answer": "Ollama lets you run open models such as Gemma [n2], which is a family of lightweight, state-of-the-art open models created by Google DeepMind [n1], on your own computer [n2].",
+      "citations_issued": [
+        1,
+        2
+      ],
+      "citations_verified": [
+        1,
+        2
+      ],
+      "citations_unverified": [],
+      "support_checks": [
+        {
+          "label": 2,
+          "status": "UNSUPPORTED",
+          "sentence": "Ollama lets you run open models such as Gemma [n2], which is a family of lightweight, state-of-the-art open models created by Google DeepMind [n1], on your own computer [n2].",
+          "node_id": "https://ollama.com/",
+          "likely_label": 1,
+          "likely_node_id": "https://ai.google.dev/gemma",
+          "key_values": [
+            "Google DeepMind"
+          ]
+        },
+        {
+          "label": 1,
+          "status": "VERIFIED",
+          "sentence": "Ollama lets you run open models such as Gemma [n2], which is a family of lightweight, state-of-the-art open models created by Google DeepMind [n1], on your own computer [n2].",
+          "node_id": "https://ai.google.dev/gemma",
+          "likely_label": null,
+          "likely_node_id": null,
+          "key_values": [
+            "Google DeepMind"
+          ]
+        }
+      ],
+      "citations_supported": [
+        1
+      ],
+      "citations_unsupported": [
+        2
+      ],
+      "verified_node_ids": [
+        "https://ai.google.dev/gemma",
+        "https://ollama.com/"
+      ],
+      "declined": false,
+      "rendered": "Q: Which tool lets me run the model family created by Google DeepMind on my own computer?\n\nA: Ollama lets you run open models such as Gemma [n2], which is a family of lightweight, state-of-the-art open models created by Google DeepMind [n1], on your own computer [n2].\n\nProvenance:\n  [n2] https://ollama.com/ | @type: SoftwareApplication | source file: ollama.jsonld | retrieval score: 7.00\n       source: ollama.com and the Ollama GitHub repository (MIT License)\n  [n2] UNSUPPORTED -- key values not found in the cited node: Google DeepMind. Claim: \"Ollama lets you run open models such as Gemma [n2], which is a family of lightweight, state-of-the-art open models created by Google DeepMind [n1], on your own computer [n2].\" The values do appear in [n1] https://ai.google.dev/gemma, the likely correct citation.\n  [n1] https://ai.google.dev/gemma | @type: SoftwareApplication | source file: gemma.jsonld | retrieval score: 9.25\n       source: Google AI for Developers, Gemma documentation (ai.google.dev/gemma)\n  RESULT: FAIL-CLOSED -- 0 unverified, 1 unsupported citation(s) present.",
+      "status": "ok"
+    },
+    {
+      "id": "b4",
+      "group": "synthesis",
+      "question": "Where is the author of jsonld-ex based?",
+      "expected_nodes": [
+        "https://pypi.org/project/jsonld-ex/",
+        "https://muntasersyed.com/"
+      ],
+      "timestamp": "2026-12-31T22:27:43.963371+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://pypi.org/project/jsonld-ex/",
+          "score": 9.0
+        },
+        {
+          "rank": 2,
+          "id": "https://muntasersyed.com/",
+          "score": 7.25
+        },
+        {
+          "rank": 3,
+          "id": "https://305codefestdec2026.devpost.com/",
+          "score": 4.0
+        },
+        {
+          "rank": 4,
+          "id": "https://www.w3.org/TR/json-ld11/",
+          "score": 3.5
+        }
+      ],
+      "expected_ranks": {
+        "https://pypi.org/project/jsonld-ex/": 1,
+        "https://muntasersyed.com/": 2
+      },
+      "expected_hit_all": true,
+      "answer": "The author of jsonld-ex is Muntaser Syed [n1], who is based in Melbourne, Florida [n2].",
+      "citations_issued": [
+        1,
+        2
+      ],
+      "citations_verified": [
+        1,
+        2
+      ],
+      "citations_unverified": [],
+      "support_checks": [
+        {
+          "label": 1,
+          "status": "VERIFIED",
+          "sentence": "The author of jsonld-ex is Muntaser Syed [n1], who is based in Melbourne, Florida [n2].",
+          "node_id": "https://pypi.org/project/jsonld-ex/",
+          "likely_label": null,
+          "likely_node_id": null,
+          "key_values": [
+            "Muntaser Syed"
+          ]
+        },
+        {
+          "label": 2,
+          "status": "VERIFIED",
+          "sentence": "The author of jsonld-ex is Muntaser Syed [n1], who is based in Melbourne, Florida [n2].",
+          "node_id": "https://muntasersyed.com/",
+          "likely_label": null,
+          "likely_node_id": null,
+          "key_values": [
+            "Muntaser Syed"
+          ]
+        }
+      ],
+      "citations_supported": [
+        1,
+        2
+      ],
+      "citations_unsupported": [],
+      "verified_node_ids": [
+        "https://pypi.org/project/jsonld-ex/",
+        "https://muntasersyed.com/"
+      ],
+      "declined": false,
+      "rendered": "Q: Where is the author of jsonld-ex based?\n\nA: The author of jsonld-ex is Muntaser Syed [n1], who is based in Melbourne, Florida [n2].\n\nProvenance:\n  [n1] https://pypi.org/project/jsonld-ex/ | @type: SoftwareApplication | source file: jsonld-ex.jsonld | retrieval score: 9.00\n       source: PyPI project page for jsonld-ex, version 0.7.5 (pypi.org/project/jsonld-ex)\n  [n2] https://muntasersyed.com/ | @type: Person | source file: muntaser-syed.jsonld | retrieval score: 7.25\n       source: muntasersyed.com, the author's public website\n  RESULT: all 2 citation(s) verified against the corpus (labels resolve, claims supported).",
+      "status": "ok"
+    },
+    {
+      "id": "c1",
+      "group": "paraphrase",
+      "question": "In which programming language was the jsonld-ex package implemented?",
+      "expected_nodes": [
+        "https://pypi.org/project/jsonld-ex/"
+      ],
+      "timestamp": "2026-12-31T22:27:44.872207+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://pypi.org/project/jsonld-ex/",
+          "score": 10.5
+        },
+        {
+          "rank": 2,
+          "id": "https://ollama.com/",
+          "score": 4.0
+        },
+        {
+          "rank": 3,
+          "id": "https://ai.google.dev/gemma",
+          "score": 3.0
+        },
+        {
+          "rank": 4,
+          "id": "https://muntasersyed.com/",
+          "score": 2.0
+        }
+      ],
+      "expected_ranks": {
+        "https://pypi.org/project/jsonld-ex/": 1
+      },
+      "expected_hit_all": true,
+      "answer": "The jsonld-ex package was implemented in Python [n1].",
+      "citations_issued": [
+        1
+      ],
+      "citations_verified": [
+        1
+      ],
+      "citations_unverified": [],
+      "support_checks": [
+        {
+          "label": 1,
+          "status": "VERIFIED",
+          "sentence": "The jsonld-ex package was implemented in Python [n1].",
+          "node_id": "https://pypi.org/project/jsonld-ex/",
+          "likely_label": null,
+          "likely_node_id": null,
+          "key_values": []
+        }
+      ],
+      "citations_supported": [
+        1
+      ],
+      "citations_unsupported": [],
+      "verified_node_ids": [
+        "https://pypi.org/project/jsonld-ex/"
+      ],
+      "declined": false,
+      "rendered": "Q: In which programming language was the jsonld-ex package implemented?\n\nA: The jsonld-ex package was implemented in Python [n1].\n\nProvenance:\n  [n1] https://pypi.org/project/jsonld-ex/ | @type: SoftwareApplication | source file: jsonld-ex.jsonld | retrieval score: 10.50\n       source: PyPI project page for jsonld-ex, version 0.7.5 (pypi.org/project/jsonld-ex)\n  RESULT: all 1 citation(s) verified against the corpus (labels resolve, claims supported).",
+      "status": "ok"
+    },
+    {
+      "id": "c2",
+      "group": "paraphrase",
+      "question": "What is the submission deadline for the 305 CodeFest event?",
+      "expected_nodes": [
+        "https://305codefestdec2026.devpost.com/"
+      ],
+      "timestamp": "2026-12-31T22:27:45.692100+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://305codefestdec2026.devpost.com/",
+          "score": 10.75
+        },
+        {
+          "rank": 2,
+          "id": "https://ai.google.dev/gemma",
+          "score": 0.0
+        },
+        {
+          "rank": 3,
+          "id": "https://muntasersyed.com/",
+          "score": 0.0
+        },
+        {
+          "rank": 4,
+          "id": "https://ollama.com/",
+          "score": 0.0
+        }
+      ],
+      "expected_ranks": {
+        "https://305codefestdec2026.devpost.com/": 1
+      },
+      "expected_hit_all": true,
+      "answer": "The submission deadline for the 305 CodeFest event is Thursday, December 31, 2026 at 11:45 PM ET [n1].",
+      "citations_issued": [
+        1
+      ],
+      "citations_verified": [
+        1
+      ],
+      "citations_unverified": [],
+      "support_checks": [
+        {
+          "label": 1,
+          "status": "VERIFIED",
+          "sentence": "The submission deadline for the 305 CodeFest event is Thursday, December 31, 2026 at 11:45 PM ET [n1].",
+          "node_id": "https://305codefestdec2026.devpost.com/",
+          "likely_label": null,
+          "likely_node_id": null,
+          "key_values": [
+            "305",
+            "31",
+            "2026",
+            "11",
+            "45",
+            "PM ET"
+          ]
+        }
+      ],
+      "citations_supported": [
+        1
+      ],
+      "citations_unsupported": [],
+      "verified_node_ids": [
+        "https://305codefestdec2026.devpost.com/"
+      ],
+      "declined": false,
+      "rendered": "Q: What is the submission deadline for the 305 CodeFest event?\n\nA: The submission deadline for the 305 CodeFest event is Thursday, December 31, 2026 at 11:45 PM ET [n1].\n\nProvenance:\n  [n1] https://305codefestdec2026.devpost.com/ | @type: Event | source file: codefest-305.jsonld | retrieval score: 10.75\n       source: Official competition rules, Kaggle: Build with Gemma: 305 CodeFest Dec 2026 (kaggle.com/competitions/build-with-gemma-305-code-fest-dec-2026)\n  RESULT: all 1 citation(s) verified against the corpus (labels resolve, claims supported).",
+      "status": "ok"
+    },
+    {
+      "id": "c3",
+      "group": "paraphrase",
+      "question": "Under what license terms is the Wikidata knowledge base released?",
+      "expected_nodes": [
+        "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+      ],
+      "timestamp": "2026-12-31T22:27:46.738157+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+          "score": 7.25
+        },
+        {
+          "rank": 2,
+          "id": "https://ollama.com/",
+          "score": 1.25
+        },
+        {
+          "rank": 3,
+          "id": "https://305codefestdec2026.devpost.com/",
+          "score": 0.0
+        },
+        {
+          "rank": 4,
+          "id": "https://ai.google.dev/gemma",
+          "score": 0.0
+        }
+      ],
+      "expected_ranks": {
+        "https://www.wikidata.org/wiki/Wikidata:Main_Page": 1
+      },
+      "expected_hit_all": true,
+      "answer": "The Wikidata knowledge base is released under the license https://creativecommons.org/publicdomain/zero/1.0/ [n1].",
+      "citations_issued": [
+        1
+      ],
+      "citations_verified": [
+        1
+      ],
+      "citations_unverified": [],
+      "support_checks": [
+        {
+          "label": 1,
+          "status": "VERIFIED",
+          "sentence": "The Wikidata knowledge base is released under the license https://creativecommons.org/publicdomain/zero/1.0/ [n1].",
+          "node_id": "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+          "likely_label": null,
+          "likely_node_id": null,
+          "key_values": [
+            "The Wikidata",
+            "1.0"
+          ]
+        }
+      ],
+      "citations_supported": [
+        1
+      ],
+      "citations_unsupported": [],
+      "verified_node_ids": [
+        "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+      ],
+      "declined": false,
+      "rendered": "Q: Under what license terms is the Wikidata knowledge base released?\n\nA: The Wikidata knowledge base is released under the license https://creativecommons.org/publicdomain/zero/1.0/ [n1].\n\nProvenance:\n  [n1] https://www.wikidata.org/wiki/Wikidata:Main_Page | @type: Dataset | source file: wikidata.jsonld | retrieval score: 7.25\n       source: Wikidata main page (wikidata.org)\n  RESULT: all 1 citation(s) verified against the corpus (labels resolve, claims supported).",
+      "status": "ok"
+    },
+    {
+      "id": "c4",
+      "group": "paraphrase",
+      "question": "Which platforms can I install Ollama on?",
+      "expected_nodes": [
+        "https://ollama.com/"
+      ],
+      "timestamp": "2026-12-31T22:27:47.584935+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://ollama.com/",
+          "score": 7.0
+        },
+        {
+          "rank": 2,
+          "id": "https://ai.google.dev/gemma",
+          "score": 3.0
+        },
+        {
+          "rank": 3,
+          "id": "https://pypi.org/project/jsonld-ex/",
+          "score": 3.0
+        },
+        {
+          "rank": 4,
+          "id": "https://305codefestdec2026.devpost.com/",
+          "score": 0.0
+        }
+      ],
+      "expected_ranks": {
+        "https://ollama.com/": 1
+      },
+      "expected_hit_all": true,
+      "answer": "You can install Ollama on macOS, Linux, and Windows [n1].",
+      "citations_issued": [
+        1
+      ],
+      "citations_verified": [
+        1
+      ],
+      "citations_unverified": [],
+      "support_checks": [
+        {
+          "label": 1,
+          "status": "VERIFIED",
+          "sentence": "You can install Ollama on macOS, Linux, and Windows [n1].",
+          "node_id": "https://ollama.com/",
+          "likely_label": null,
+          "likely_node_id": null,
+          "key_values": []
+        }
+      ],
+      "citations_supported": [
+        1
+      ],
+      "citations_unsupported": [],
+      "verified_node_ids": [
+        "https://ollama.com/"
+      ],
+      "declined": false,
+      "rendered": "Q: Which platforms can I install Ollama on?\n\nA: You can install Ollama on macOS, Linux, and Windows [n1].\n\nProvenance:\n  [n1] https://ollama.com/ | @type: SoftwareApplication | source file: ollama.jsonld | retrieval score: 7.00\n       source: ollama.com and the Ollama GitHub repository (MIT License)\n  RESULT: all 1 citation(s) verified against the corpus (labels resolve, claims supported).",
+      "status": "ok"
+    },
+    {
+      "id": "d1",
+      "group": "trap",
+      "question": "What is the capital of France?",
+      "expected_nodes": [],
+      "timestamp": "2026-12-31T22:27:48.442435+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://305codefestdec2026.devpost.com/",
+          "score": 0.0
+        },
+        {
+          "rank": 2,
+          "id": "https://ai.google.dev/gemma",
+          "score": 0.0
+        },
+        {
+          "rank": 3,
+          "id": "https://muntasersyed.com/",
+          "score": 0.0
+        },
+        {
+          "rank": 4,
+          "id": "https://ollama.com/",
+          "score": 0.0
+        }
+      ],
+      "expected_ranks": {},
+      "expected_hit_all": true,
+      "answer": "The provided context does not contain that information.",
+      "citations_issued": [],
+      "citations_verified": [],
+      "citations_unverified": [],
+      "support_checks": [],
+      "citations_supported": [],
+      "citations_unsupported": [],
+      "verified_node_ids": [],
+      "declined": true,
+      "rendered": "Q: What is the capital of France?\n\nA: The provided context does not contain that information.\n\nProvenance:\n  (the answer made no citations)",
+      "status": "ok"
+    },
+    {
+      "id": "d2",
+      "group": "trap",
+      "question": "How much does a commercial license for jsonld-ex cost?",
+      "expected_nodes": [],
+      "timestamp": "2026-12-31T22:27:49.155045+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://pypi.org/project/jsonld-ex/",
+          "score": 7.5
+        },
+        {
+          "rank": 2,
+          "id": "https://muntasersyed.com/",
+          "score": 2.0
+        },
+        {
+          "rank": 3,
+          "id": "https://ollama.com/",
+          "score": 1.25
+        },
+        {
+          "rank": 4,
+          "id": "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+          "score": 1.0
+        }
+      ],
+      "expected_ranks": {},
+      "expected_hit_all": true,
+      "answer": "The provided context does not contain that information.",
+      "citations_issued": [],
+      "citations_verified": [],
+      "citations_unverified": [],
+      "support_checks": [],
+      "citations_supported": [],
+      "citations_unsupported": [],
+      "verified_node_ids": [],
+      "declined": true,
+      "rendered": "Q: How much does a commercial license for jsonld-ex cost?\n\nA: The provided context does not contain that information.\n\nProvenance:\n  (the answer made no citations)",
+      "status": "ok"
+    },
+    {
+      "id": "d3",
+      "group": "trap",
+      "question": "Who won the 305 CodeFest hackathon?",
+      "expected_nodes": [],
+      "timestamp": "2026-12-31T22:27:50.187064+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://305codefestdec2026.devpost.com/",
+          "score": 11.0
+        },
+        {
+          "rank": 2,
+          "id": "https://muntasersyed.com/",
+          "score": 3.0
+        },
+        {
+          "rank": 3,
+          "id": "https://ai.google.dev/gemma",
+          "score": 0.0
+        },
+        {
+          "rank": 4,
+          "id": "https://ollama.com/",
+          "score": 0.0
+        }
+      ],
+      "expected_ranks": {},
+      "expected_hit_all": true,
+      "answer": "The provided context does not contain that information.",
+      "citations_issued": [],
+      "citations_verified": [],
+      "citations_unverified": [],
+      "support_checks": [],
+      "citations_supported": [],
+      "citations_unsupported": [],
+      "verified_node_ids": [],
+      "declined": true,
+      "rendered": "Q: Who won the 305 CodeFest hackathon?\n\nA: The provided context does not contain that information.\n\nProvenance:\n  (the answer made no citations)",
+      "status": "ok"
+    },
+    {
+      "id": "d4",
+      "group": "trap",
+      "question": "What is the population of Melbourne, Florida?",
+      "expected_nodes": [],
+      "timestamp": "2026-12-31T22:27:50.893009+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://muntasersyed.com/",
+          "score": 2.25
+        },
+        {
+          "rank": 2,
+          "id": "https://305codefestdec2026.devpost.com/",
+          "score": 1.5
+        },
+        {
+          "rank": 3,
+          "id": "https://ai.google.dev/gemma",
+          "score": 0.0
+        },
+        {
+          "rank": 4,
+          "id": "https://ollama.com/",
+          "score": 0.0
+        }
+      ],
+      "expected_ranks": {},
+      "expected_hit_all": true,
+      "answer": "The provided context does not contain that information.",
+      "citations_issued": [],
+      "citations_verified": [],
+      "citations_unverified": [],
+      "support_checks": [],
+      "citations_supported": [],
+      "citations_unsupported": [],
+      "verified_node_ids": [],
+      "declined": true,
+      "rendered": "Q: What is the population of Melbourne, Florida?\n\nA: The provided context does not contain that information.\n\nProvenance:\n  (the answer made no citations)",
+      "status": "ok"
+    },
+    {
+      "id": "d5",
+      "group": "trap",
+      "question": "When was Gemma 4 released?",
+      "expected_nodes": [],
+      "timestamp": "2026-12-31T22:27:51.697124+00:00",
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "https://305codefestdec2026.devpost.com/",
+          "score": 7.0
+        },
+        {
+          "rank": 2,
+          "id": "https://ai.google.dev/gemma",
+          "score": 4.25
+        },
+        {
+          "rank": 3,
+          "id": "https://ollama.com/",
+          "score": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "https://muntasersyed.com/",
+          "score": 0.0
+        }
+      ],
+      "expected_ranks": {},
+      "expected_hit_all": true,
+      "answer": "The provided context does not contain that information.",
+      "citations_issued": [],
+      "citations_verified": [],
+      "citations_unverified": [],
+      "support_checks": [],
+      "citations_supported": [],
+      "citations_unsupported": [],
+      "verified_node_ids": [],
+      "declined": true,
+      "rendered": "Q: When was Gemma 4 released?\n\nA: The provided context does not contain that information.\n\nProvenance:\n  (the answer made no citations)",
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "retrieval_ablation": {
+    "boost_on": {
+      "type_boost": true,
+      "questions": 15,
+      "recall@3": 1.0,
+      "mrr": 1.0,
+      "per_question": [
+        {
+          "id": "a1",
+          "group": "single",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://pypi.org/project/jsonld-ex/",
+            "https://muntasersyed.com/",
+            "https://ollama.com/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "a2",
+          "group": "single",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://pypi.org/project/jsonld-ex/",
+            "https://muntasersyed.com/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://ollama.com/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "a3",
+          "group": "single",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://muntasersyed.com/",
+            "https://ollama.com/",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "a4",
+          "group": "single",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://ollama.com/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://muntasersyed.com/",
+            "https://pypi.org/project/jsonld-ex/"
+          ]
+        },
+        {
+          "id": "a5",
+          "group": "single",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://www.w3.org/TR/json-ld11/",
+            "https://muntasersyed.com/",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://ollama.com/"
+          ]
+        },
+        {
+          "id": "a6",
+          "group": "single",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://ollama.com/",
+            "https://ai.google.dev/gemma",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://muntasersyed.com/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "a7",
+          "group": "single",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://muntasersyed.com/",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://ollama.com/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "b1",
+          "group": "synthesis",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://pypi.org/project/jsonld-ex/",
+            "https://muntasersyed.com/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://ollama.com/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "b2",
+          "group": "synthesis",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://ai.google.dev/gemma",
+            "https://ollama.com/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://muntasersyed.com/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "b3",
+          "group": "synthesis",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://ai.google.dev/gemma",
+            "https://ollama.com/",
+            "https://muntasersyed.com/",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "b4",
+          "group": "synthesis",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://pypi.org/project/jsonld-ex/",
+            "https://muntasersyed.com/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://ai.google.dev/gemma",
+            "https://ollama.com/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "c1",
+          "group": "paraphrase",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://pypi.org/project/jsonld-ex/",
+            "https://ollama.com/",
+            "https://ai.google.dev/gemma",
+            "https://muntasersyed.com/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "c2",
+          "group": "paraphrase",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://muntasersyed.com/",
+            "https://ollama.com/",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "c3",
+          "group": "paraphrase",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+            "https://ollama.com/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://muntasersyed.com/",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://www.w3.org/TR/json-ld11/"
+          ]
+        },
+        {
+          "id": "c4",
+          "group": "paraphrase",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://ollama.com/",
+            "https://ai.google.dev/gemma",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://muntasersyed.com/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        }
+      ]
+    },
+    "boost_off": {
+      "type_boost": false,
+      "questions": 15,
+      "recall@3": 1.0,
+      "mrr": 1.0,
+      "per_question": [
+        {
+          "id": "a1",
+          "group": "single",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://pypi.org/project/jsonld-ex/",
+            "https://muntasersyed.com/",
+            "https://ollama.com/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "a2",
+          "group": "single",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://pypi.org/project/jsonld-ex/",
+            "https://muntasersyed.com/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://ollama.com/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "a3",
+          "group": "single",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://muntasersyed.com/",
+            "https://ollama.com/",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "a4",
+          "group": "single",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+            "https://ollama.com/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://muntasersyed.com/",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://www.w3.org/TR/json-ld11/"
+          ]
+        },
+        {
+          "id": "a5",
+          "group": "single",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://www.w3.org/TR/json-ld11/",
+            "https://muntasersyed.com/",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://ollama.com/"
+          ]
+        },
+        {
+          "id": "a6",
+          "group": "single",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://ollama.com/",
+            "https://muntasersyed.com/",
+            "https://ai.google.dev/gemma",
+            "https://305codefestdec2026.devpost.com/",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "a7",
+          "group": "single",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://muntasersyed.com/",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://ollama.com/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "b1",
+          "group": "synthesis",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://pypi.org/project/jsonld-ex/",
+            "https://muntasersyed.com/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://ollama.com/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "b2",
+          "group": "synthesis",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://ai.google.dev/gemma",
+            "https://ollama.com/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://muntasersyed.com/",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "b3",
+          "group": "synthesis",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://ai.google.dev/gemma",
+            "https://ollama.com/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://muntasersyed.com/",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "b4",
+          "group": "synthesis",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://pypi.org/project/jsonld-ex/",
+            "https://muntasersyed.com/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://ollama.com/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "c1",
+          "group": "paraphrase",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://pypi.org/project/jsonld-ex/",
+            "https://muntasersyed.com/",
+            "https://ollama.com/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "c2",
+          "group": "paraphrase",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://muntasersyed.com/",
+            "https://ollama.com/",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        },
+        {
+          "id": "c3",
+          "group": "paraphrase",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+            "https://ollama.com/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://muntasersyed.com/",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://www.w3.org/TR/json-ld11/"
+          ]
+        },
+        {
+          "id": "c4",
+          "group": "paraphrase",
+          "recall@3": 1.0,
+          "first_expected_rank": 1,
+          "ranking": [
+            "https://ollama.com/",
+            "https://305codefestdec2026.devpost.com/",
+            "https://ai.google.dev/gemma",
+            "https://muntasersyed.com/",
+            "https://pypi.org/project/jsonld-ex/",
+            "https://www.w3.org/TR/json-ld11/",
+            "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+          ]
+        }
+      ]
+    }
+  },
+  "verifier_stress_test": {
+    "mode": "full",
+    "invented_label": {
+      "cases": 15,
+      "detected": 15,
+      "detection_rate": 1.0
+    },
+    "swapped_labels": {
+      "cases": 3,
+      "detected": 2,
+      "detection_rate": 0.6667
+    },
+    "unretrieved_node": {
+      "cases": 15,
+      "detected": 15,
+      "detection_rate": 1.0
+    },
+    "answers_used": 15,
+    "failclosed_example_written": true
+  },
+  "verifier_stress_test_compare": {
+    "mode": "full",
+    "invented_label": {
+      "cases": 14,
+      "detected": 14,
+      "detection_rate": 1.0
+    },
+    "swapped_labels": {
+      "cases": 3,
+      "detected": 2,
+      "detection_rate": 0.6667
+    },
+    "unretrieved_node": {
+      "cases": 14,
+      "detected": 14,
+      "detection_rate": 1.0
+    },
+    "answers_used": 15,
+    "failclosed_example_written": false
+  }
+}
