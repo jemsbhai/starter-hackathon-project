@@ -125,9 +125,10 @@ python -m trag demo      # the three canned demo questions
 ```
 Q: When are submissions due for the 305 CodeFest hackathon, and who sponsors it?
 
-A: Submissions for the 305 CodeFest: Build with Gemma hackathon are due
-Thursday, December 31, 2026 at 11:45 PM ET [n1]. The competition is
-sponsored by GDG on Campus FIU with Code Crunch Worldwide [n1].
+A: Submissions for the 305 CodeFest hackathon are due Thursday,
+December 31, 2026 at 11:45 PM ET [n1]. The event is sponsored by Code
+Crunch Worldwide and GDG on Campus FIU (Google Developer Group at
+Florida International University) [n1].
 
 Provenance:
   [n1] https://305codefestdec2026.devpost.com/ | @type: Event | source file: codefest-305.jsonld | retrieval score: 13.00
