@@ -95,7 +95,18 @@ def split_sentences(text: str) -> list[str]:
 
 
 def _normalize(text: str) -> str:
-    return re.sub(r"\s+", " ", text.lower().replace(",", "")).strip()
+    """Case/punctuation folding for support matching.
+
+    Lowercases, drops commas inside numbers, and strips the
+    possessive "'s" suffix: "Muntaser Syed's" in a sentence and
+    "Muntaser Syed" in a node are the same name, and a possessive
+    apostrophe must not make a present value look absent. Applied to
+    both the key values and the node text, so the comparison is
+    symmetric.
+    """
+    text = text.lower().replace(",", "")
+    text = re.sub(r"'s\b", "", text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def extract_key_values(sentence: str) -> list[str]:

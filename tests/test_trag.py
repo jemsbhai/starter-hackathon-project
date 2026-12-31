@@ -164,6 +164,24 @@ def test_support_check_flags_swapped_citation():
     assert checks[0].likely_node_id == "https://www.w3.org/TR/json-ld11/"
 
 
+def test_support_check_possessive_name_matches():
+    # The sentence carries the name as a possessive ("Syed's"); the
+    # node holds the plain name. Normalization strips the possessive
+    # on both sides, so the citation counts as supported.
+    person = Node(
+        id="https://example.org/person",
+        type="Person",
+        properties={
+            "name": ["Muntaser Syed"],
+            "jobTitle": ["AI systems researcher"],
+        })
+    checks = check_citations(
+        "Muntaser Syed's job title is AI systems researcher [n1].",
+        [(person, 9.0)])
+    assert len(checks) == 1
+    assert checks[0].status == "VERIFIED"
+
+
 def test_support_check_invented_label_stays_unverified():
     checks = check_citations(
         "The specification appeared in 2020 [n9].",
